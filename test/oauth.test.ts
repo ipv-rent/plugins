@@ -45,7 +45,7 @@ describe("hosted OAuth + MCP", () => {
   });
 
   it("answers 401 with WWW-Authenticate pointing at the resource metadata", async () => {
-    const res = await mcpCall(h.base, null, "tools/list");
+    const res = await mcpCall(h.base, null, "initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "t", version: "1" } });
     assert.equal(res.status, 401);
     const www = res.headers.get("www-authenticate") ?? "";
     assert.match(www, /^Bearer /);
@@ -55,6 +55,33 @@ describe("hosted OAuth + MCP", () => {
     const bad = await mcpCall(h.base, "ipvm_at_garbage", "tools/list");
     assert.equal(bad.status, 401);
     assert.match(bad.headers.get("www-authenticate") ?? "", /error="invalid_token"/);
+  });
+
+  it("lists the tools without a sign-in, and nothing else", async () => {
+    const res = await mcpCall(h.base, null, "tools/list", {}, 7);
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as { id: number; result: { tools: { name: string; description?: string }[] } };
+    assert.equal(body.id, 7);
+    const names = body.result.tools.map((t) => t.name);
+    assert.ok(names.includes("ipvrent_account") && names.includes("ipvrent_provision"), names.join(","));
+    assert.ok(body.result.tools.every((t) => (t.description ?? "").length > 0));
+
+    // Every other method still asks for a sign-in, and a bad token is never treated as anonymous.
+    const call = await mcpCall(h.base, null, "tools/call", { name: "ipvrent_account", arguments: {} });
+    assert.equal(call.status, 401);
+    assert.equal((await mcpCall(h.base, "ipvm_at_garbage", "tools/list")).status, 401);
+    const batch = await fetch(`${h.base}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      body: JSON.stringify([{ jsonrpc: "2.0", id: 1, method: "tools/list" }]),
+    });
+    assert.equal(batch.status, 401);
+    const big = await fetch(`${h.base}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: { pad: "x".repeat(5000) } }),
+    });
+    assert.equal(big.status, 401);
   });
 
   it("runs the full flow: register, authorize with PKCE, exchange, call a tool, refresh", async () => {

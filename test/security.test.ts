@@ -167,12 +167,12 @@ describe("limits follow the sign-in, not the shared address", () => {
     const statuses: number[] = [];
     for (let i = 0; i < 7; i++) {
       // A forged CF-Connecting-IP changes nothing: the proxy's own header decides.
-      const res = await mcpCall(h.base, null, "tools/list", {}, i, { ...from("198.51.100.7"), "CF-Connecting-IP": `203.0.113.${i}` });
+      const res = await mcpCall(h.base, null, "ping", {}, i, { ...from("198.51.100.7"), "CF-Connecting-IP": `203.0.113.${i}` });
       statuses.push(res.status);
     }
     assert.deepEqual(statuses.slice(0, 5), Array(5).fill(401));
     assert.equal(statuses[6], 429);
-    assert.equal((await mcpCall(h.base, null, "tools/list", {}, 1, from("198.51.100.8"))).status, 401);
+    assert.equal((await mcpCall(h.base, null, "ping", {}, 1, from("198.51.100.8"))).status, 401);
   });
 
   it("does not count successful refreshes against the address, only failures", async () => {
