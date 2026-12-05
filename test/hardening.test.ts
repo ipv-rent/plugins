@@ -233,7 +233,7 @@ describe("install commands", () => {
     assert.equal(pkg.version, VERSION);
     const files = [
       "README.md",
-      ...["docs", "skills", "claude-ai"].flatMap((d) =>
+      ...["docs", "plugin/skills", "claude-ai"].flatMap((d) =>
         (fs.readdirSync(path.join(ROOT, d), { recursive: true }) as string[]).filter((f) => f.endsWith(".md")).map((f) => path.join(d, f)),
       ),
     ];

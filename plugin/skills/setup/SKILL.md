@@ -54,7 +54,7 @@ through a proxy for Playwriter, Playwright and Playwright MCP), `ipvrent_fetch_v
 `ipvrent_geo_compare`, `ipvrent_ipinfo`. Needs Node.js 20+.
 
 ```bash
-export IPVRENT_API_KEY="<API key>"      # in the shell profile, before starting Claude Code
+export IPVRENT_API_KEY="YOUR_API_KEY"      # in the shell profile, before starting Claude Code
 claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.0 ipvrent-mcp
 ```
 
