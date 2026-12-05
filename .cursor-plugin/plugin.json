@@ -13,5 +13,5 @@
   "category": "integrations",
   "tags": ["proxy", "residential-proxy", "isp-proxy", "mcp", "playwright"],
   "mcpServers": "./mcp.json",
-  "skills": "./skills/"
+  "skills": "./plugin/skills/"
 }

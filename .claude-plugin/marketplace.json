@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "proxies",
-      "source": "./",
+      "source": "./plugin",
       "description": "Hosted ipv.rent MCP server (sign-in by API key) plus skills to get a proxy in a country and use it in code, Playwright, Playwright MCP and Playwriter."
     }
   ]
