@@ -1,5 +1,7 @@
 # ipv.rent for AI agents
 
+[![mcptry](https://mcptry.com/badge/rent.ipv/proxies)](https://mcptry.com/servers/rent.ipv/proxies)
+
 Residential, ISP, datacenter IPv4 and mobile proxies from [ipv.rent](https://ipv.rent) as tools
 for Claude, ChatGPT, Grok Build and other MCP clients: prices, balance and packages, purchases, ready
 connection strings, IP rotation, and proxies wired into Playwright, Playwright MCP and Playwriter.
