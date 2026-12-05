@@ -1,0 +1,38 @@
+{
+  "name": "ipvrent-plugin",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "ipv.rent proxies for AI agents - a hosted MCP server with sign-in, and a local helper that wires proxies into Playwright, Playwriter and your own code.",
+  "bin": {
+    "ipvrent-mcp": "dist/index.js",
+    "ipvrent-mcp-http": "dist/http/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -w -p tsconfig.json",
+    "start": "node dist/index.js",
+    "start:http": "node dist/http/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "tsc -p tsconfig.test.json && node --test build-test/test/",
+    "prepare": "npm run build",
+    "skill-zip": "sh scripts/build-skill-zip.sh"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "undici": "^6.19.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "typescript": "^5.6.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}

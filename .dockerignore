@@ -1,0 +1,7 @@
+# Allowlist: the image is built from these files only, so local env files, keys and build output
+# never reach the build context.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!src/

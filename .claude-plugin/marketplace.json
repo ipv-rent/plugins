@@ -1,0 +1,18 @@
+{
+  "name": "ipv-rent",
+  "owner": {
+    "name": "ipv.rent",
+    "url": "https://ipv.rent"
+  },
+  "metadata": {
+    "description": "ipv.rent proxies for Claude Code: residential, ISP, datacenter IPv4 and mobile.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "proxies",
+      "source": "./",
+      "description": "Hosted ipv.rent MCP server (sign-in by API key) plus skills to get a proxy in a country and use it in code, Playwright, Playwright MCP and Playwriter."
+    }
+  ]
+}

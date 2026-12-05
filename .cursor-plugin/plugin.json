@@ -1,0 +1,17 @@
+{
+  "name": "proxies",
+  "displayName": "ipv.rent Proxies",
+  "version": "0.2.0",
+  "description": "Residential, ISP, datacenter IPv4 and mobile proxies from ipv.rent for your agent: catalog and prices, balance and packages, purchases, ready connection strings, IP rotation, and proxies wired into Playwright and Playwriter. Hosted MCP server with sign-in by API key.",
+  "author": {
+    "name": "ipv.rent"
+  },
+  "homepage": "https://ipv.rent",
+  "repository": "https://github.com/ipv-rent/plugins",
+  "license": "MIT",
+  "keywords": ["ipvrent", "proxy", "residential-proxy", "isp-proxy", "datacenter-proxy", "mobile-proxy", "mcp", "playwright", "playwriter"],
+  "category": "integrations",
+  "tags": ["proxy", "residential-proxy", "isp-proxy", "mcp", "playwright"],
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/"
+}
