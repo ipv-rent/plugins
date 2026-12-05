@@ -8,7 +8,8 @@ claude plugin install proxies@ipv-rent
 ```
 
 The plugin adds the hosted ipv.rent MCP server (`https://mcp.ipv.rent/mcp`) and skills:
-`/proxies:setup`, `/proxies:proxy`, `/proxies:use-proxy`, `/proxies:geo-check`.
+`/proxies:setup`, `/proxies:proxy`, `/proxies:use-proxy`, `/proxies:geo-check`,
+`/proxies:unblock`, `/proxies:antidetect`.
 
 ## Sign in
 

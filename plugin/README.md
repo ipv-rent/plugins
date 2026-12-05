@@ -18,7 +18,9 @@ Skills:
 - `setup` - connect the server and sign in;
 - `proxy` - pick a product and country, quote, buy and connect;
 - `use-proxy` - use a connection in code, Playwright, Playwright MCP or Playwriter;
-- `geo-check` - check how a page answers from several countries.
+- `geo-check` - check how a page answers from several countries;
+- `unblock` - diagnose a 403, challenge, geo block or 429 and retry through a residential IP;
+- `antidetect` - put proxies into antidetect browser profiles (AdsPower, Dolphin Anty, GoLogin and others).
 
 The API key sets what the agent can do: `packages:read` views packages and creates connections,
 `packages:write` can also buy. To disconnect, revoke the key in the dashboard.
