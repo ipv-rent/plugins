@@ -14,7 +14,7 @@ import { safeGetJson } from "./safe-fetch.js";
 import { CodeStore, GrantStore, RateLimiter } from "./state.js";
 import { bearer, clientIp, CORS_HEADERS, HttpError, readBody, sendHtml, sendJson } from "./util.js";
 
-// Request budgets. claude.ai, ChatGPT and Cursor call /mcp and /token from a handful of shared
+// Request budgets. claude.ai, ChatGPT and Grok Build call /mcp and /token from a handful of shared
 // addresses on behalf of all their users, so a signed-in caller is limited per sign-in (or per API
 // key), and only anonymous or failing requests are limited per address.
 export interface Limits {

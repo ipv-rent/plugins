@@ -500,8 +500,12 @@ function assertionSubject(p: Record<string, string>): string | undefined {
   }
 }
 
-function withQuery(url: string, query: string): string {
-  return url + (url.includes("?") ? "&" : "?") + query;
+// The query goes before any #fragment: appended at the end it would land inside the fragment, where
+// the dashboard never reads it.
+export function withQuery(url: string, query: string): string {
+  const u = new URL(url);
+  for (const [k, v] of new URLSearchParams(query)) u.searchParams.append(k, v);
+  return u.toString();
 }
 
 function destinationHost(redirectUri: string): string {
