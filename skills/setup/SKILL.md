@@ -33,8 +33,8 @@ from buying, give it a key without `packages:write`.
   `https://mcp.ipv.rent/mcp`, then Connect.
 - **ChatGPT:** Settings - Apps - Advanced settings - developer mode, create an app with URL
   `https://mcp.ipv.rent/mcp` and OAuth authentication.
-- **Cursor:** add `"ipvrent": { "url": "https://mcp.ipv.rent/mcp" }` under `mcpServers` in
-  `~/.cursor/mcp.json`, then Connect next to it in Cursor Settings - MCP.
+- **Grok Build (formerly Cursor):** add `"ipvrent": { "url": "https://mcp.ipv.rent/mcp" }` under `mcpServers` in
+  `~/.cursor/mcp.json`, then Connect next to it in Settings - MCP.
 - **Clients with static headers only:** URL `https://mcp.ipv.rent/mcp`, header
   `Authorization: Bearer <API key>`.
 

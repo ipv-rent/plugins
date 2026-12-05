@@ -70,9 +70,9 @@ export function loadHostedConfig(env: NodeJS.ProcessEnv = process.env): HostedCo
     loginTtl: 15 * 60,
     loginAttempts: int(env.MCP_LOGIN_ATTEMPTS, 10),
     clientIpHeader: env.MCP_CLIENT_IP_HEADER?.trim().toLowerCase() || null,
-    signupUrl: env.MCP_SIGNUP_URL ?? "https://app.ipv.rent/register",
-    keysUrl: env.MCP_KEYS_URL ?? "https://app.ipv.rent/profile",
-    docsUrl: env.MCP_DOCS_URL ?? "https://ipv.rent",
+    signupUrl: pageUrl(env, "MCP_SIGNUP_URL", "https://app.ipv.rent/register"),
+    keysUrl: pageUrl(env, "MCP_KEYS_URL", "https://app.ipv.rent/profile"),
+    docsUrl: pageUrl(env, "MCP_DOCS_URL", "https://ipv.rent"),
     rotationOrigins: rotationOrigins(apiBase, env.IPVRENT_ROTATION_ORIGINS),
   };
 }
@@ -95,6 +95,20 @@ function secretValue(env: NodeJS.ProcessEnv, name: string): string | null {
 
 function checkSecret(name: string, value: string): void {
   if (value.length < 32) throw new Error(`${name} must be at least 32 characters (use \`openssl rand -base64 48\`).`);
+}
+
+// A link the sign-in page shows: checked at startup, so a typo fails the deploy instead of every
+// sign-in page.
+function pageUrl(env: NodeJS.ProcessEnv, name: string, fallback: string): string {
+  const v = env[name]?.trim() || fallback;
+  let u: URL;
+  try {
+    u = new URL(v);
+  } catch {
+    throw new Error(`${name} must be an absolute https URL.`);
+  }
+  if (u.protocol !== "https:") throw new Error(`${name} must be an absolute https URL.`);
+  return v;
 }
 
 function required(env: NodeJS.ProcessEnv, name: string): string {

@@ -32,7 +32,7 @@ describe("page language", () => {
 
   it("has every sentence in every language, with the slots and names English has", () => {
     const slots = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-    const names = ["ipv.rent", "ipvr_", "localhost", "Cursor", "VS Code", "ChatGPT", "Claude Code", "MCP"];
+    const names = ["ipv.rent", "ipvr_", "localhost", "Grok Build", "VS Code", "ChatGPT", "Claude Code", "MCP"];
     for (const lang of LANGS) {
       assert.ok(HTML_LANG[lang].startsWith(lang), lang);
       for (const key of KEYS) {

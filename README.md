@@ -1,7 +1,7 @@
 # ipv.rent for AI agents
 
 Residential, ISP, datacenter IPv4 and mobile proxies from [ipv.rent](https://ipv.rent) as tools
-for Claude, ChatGPT, Cursor and other MCP clients: prices, balance and packages, purchases, ready
+for Claude, ChatGPT, Grok Build and other MCP clients: prices, balance and packages, purchases, ready
 connection strings, IP rotation, and proxies wired into Playwright, Playwright MCP and Playwriter.
 
 - **Hosted MCP server:** `https://mcp.ipv.rent/mcp` (Streamable HTTP). Sign-in: paste an ipv.rent
@@ -49,9 +49,9 @@ Settings - Capabilities - Skills.
 Turn on developer mode (Settings - Apps - Advanced settings), create an app with URL
 `https://mcp.ipv.rent/mcp` and OAuth authentication.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
-[Install in Cursor](https://cursor.com/en/install-mcp?name=ipvrent&config=eyJ1cmwiOiJodHRwczovL21jcC5pcHYucmVudC9tY3AifQ%3D%3D),
+[Install in Grok Build](https://cursor.com/en/install-mcp?name=ipvrent&config=eyJ1cmwiOiJodHRwczovL21jcC5pcHYucmVudC9tY3AifQ%3D%3D),
 or in `~/.cursor/mcp.json`:
 
 ```json

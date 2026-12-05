@@ -116,7 +116,7 @@ const en: Messages = {
   signUp: "No account? Sign up",
   foot: "ipv.rent checks the key, then the app keeps it inside an encrypted token. To disconnect, revoke the key in the dashboard.",
   destLocalhost: "an app on this computer (localhost)",
-  destCursor: "Cursor on this computer",
+  destCursor: "Grok Build on this computer",
   destVsCode: "VS Code on this computer",
   destScheme: "the app that opens {scheme}:// links",
   errTooManyAttempts: "Too many attempts. Wait a few minutes and try again.",
@@ -131,7 +131,7 @@ const en: Messages = {
   signInExpired: "Sign-in expired",
   pageExpired: "This sign-in page has expired.",
   homeTitle: "ipv.rent MCP server",
-  homeText: "Add this URL to your MCP client (Claude, ChatGPT, Cursor, VS Code, Claude Code) and sign in with an ipv.rent API key:",
+  homeText: "Add this URL to your MCP client (Claude, ChatGPT, Grok Build, VS Code, Claude Code) and sign in with an ipv.rent API key:",
 };
 
 const ru: Messages = {
@@ -152,7 +152,7 @@ const ru: Messages = {
   signUp: "Нет аккаунта? Зарегистрироваться",
   foot: "ipv.rent проверяет ключ, после чего приложение хранит его внутри зашифрованного токена. Чтобы отключить доступ, отзовите ключ в личном кабинете.",
   destLocalhost: "приложение на этом компьютере (localhost)",
-  destCursor: "Cursor на этом компьютере",
+  destCursor: "Grok Build на этом компьютере",
   destVsCode: "VS Code на этом компьютере",
   destScheme: "приложение, которое открывает ссылки {scheme}://",
   errTooManyAttempts: "Слишком много попыток. Подождите несколько минут и попробуйте снова.",
@@ -167,7 +167,7 @@ const ru: Messages = {
   signInExpired: "Время на вход истекло",
   pageExpired: "Срок действия этой страницы входа истёк.",
   homeTitle: "MCP-сервер ipv.rent",
-  homeText: "Добавьте этот адрес в свой MCP-клиент (Claude, ChatGPT, Cursor, VS Code, Claude Code) и войдите с API-ключом ipv.rent:",
+  homeText: "Добавьте этот адрес в свой MCP-клиент (Claude, ChatGPT, Grok Build, VS Code, Claude Code) и войдите с API-ключом ipv.rent:",
 };
 
 const uk: Messages = {
@@ -188,7 +188,7 @@ const uk: Messages = {
   signUp: "Немає облікового запису? Зареєструватися",
   foot: "ipv.rent перевіряє ключ, після чого застосунок зберігає його всередині зашифрованого токена. Щоб відключити доступ, відкличте ключ в особистому кабінеті.",
   destLocalhost: "застосунок на цьому комп'ютері (localhost)",
-  destCursor: "Cursor на цьому комп'ютері",
+  destCursor: "Grok Build на цьому комп'ютері",
   destVsCode: "VS Code на цьому комп'ютері",
   destScheme: "застосунок, який відкриває посилання {scheme}://",
   errTooManyAttempts: "Забагато спроб. Зачекайте кілька хвилин і спробуйте ще раз.",
@@ -203,7 +203,7 @@ const uk: Messages = {
   signInExpired: "Час на вхід вичерпано",
   pageExpired: "Термін дії цієї сторінки входу минув.",
   homeTitle: "MCP-сервер ipv.rent",
-  homeText: "Додайте цю адресу до свого MCP-клієнта (Claude, ChatGPT, Cursor, VS Code, Claude Code) і увійдіть з API-ключем ipv.rent:",
+  homeText: "Додайте цю адресу до свого MCP-клієнта (Claude, ChatGPT, Grok Build, VS Code, Claude Code) і увійдіть з API-ключем ipv.rent:",
 };
 
 const tr: Messages = {
@@ -224,7 +224,7 @@ const tr: Messages = {
   signUp: "Hesabınız yok mu? Kaydolun",
   foot: "ipv.rent, anahtarı doğrular, ardından uygulama onu şifrelenmiş bir token içinde saklar. Bağlantıyı kesmek için anahtarı panelde iptal edin.",
   destLocalhost: "bu bilgisayardaki bir uygulama (localhost)",
-  destCursor: "bu bilgisayardaki Cursor",
+  destCursor: "bu bilgisayardaki Grok Build",
   destVsCode: "bu bilgisayardaki VS Code",
   destScheme: "{scheme}:// linklerini açan uygulama",
   errTooManyAttempts: "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.",
@@ -239,7 +239,7 @@ const tr: Messages = {
   signInExpired: "Giriş süresi doldu",
   pageExpired: "Bu giriş sayfasının süresi doldu.",
   homeTitle: "ipv.rent MCP sunucusu",
-  homeText: "Bu URL'yi MCP istemcinize (Claude, ChatGPT, Cursor, VS Code, Claude Code) ekleyin ve bir ipv.rent API anahtarıyla giriş yapın:",
+  homeText: "Bu URL'yi MCP istemcinize (Claude, ChatGPT, Grok Build, VS Code, Claude Code) ekleyin ve bir ipv.rent API anahtarıyla giriş yapın:",
 };
 
 const ko: Messages = {
@@ -260,7 +260,7 @@ const ko: Messages = {
   signUp: "계정이 없으신가요? 가입하기",
   foot: "ipv.rent가 키를 확인하면 앱은 키를 암호화된 토큰 안에 보관합니다. 연결을 해제하려면 대시보드에서 키를 폐기하세요.",
   destLocalhost: "이 컴퓨터의 앱 (localhost)",
-  destCursor: "이 컴퓨터의 Cursor",
+  destCursor: "이 컴퓨터의 Grok Build",
   destVsCode: "이 컴퓨터의 VS Code",
   destScheme: "{scheme}:// 링크를 여는 앱",
   errTooManyAttempts: "시도 횟수가 너무 많습니다. 몇 분 후에 다시 시도하세요.",
@@ -275,7 +275,7 @@ const ko: Messages = {
   signInExpired: "로그인 시간 만료",
   pageExpired: "이 로그인 페이지가 만료되었습니다.",
   homeTitle: "ipv.rent MCP 서버",
-  homeText: "이 URL을 MCP 클라이언트(Claude, ChatGPT, Cursor, VS Code, Claude Code)에 추가하고 ipv.rent API 키로 로그인하세요:",
+  homeText: "이 URL을 MCP 클라이언트(Claude, ChatGPT, Grok Build, VS Code, Claude Code)에 추가하고 ipv.rent API 키로 로그인하세요:",
 };
 
 const pt: Messages = {
@@ -296,7 +296,7 @@ const pt: Messages = {
   signUp: "Não tem uma conta? Cadastre-se",
   foot: "O ipv.rent verifica a chave e, depois disso, o aplicativo a guarda dentro de um token criptografado. Para desconectar, revogue a chave no painel.",
   destLocalhost: "um aplicativo neste computador (localhost)",
-  destCursor: "o Cursor neste computador",
+  destCursor: "o Grok Build neste computador",
   destVsCode: "o VS Code neste computador",
   destScheme: "o aplicativo que abre links {scheme}://",
   errTooManyAttempts: "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
@@ -311,7 +311,7 @@ const pt: Messages = {
   signInExpired: "Login expirado",
   pageExpired: "Esta página de login expirou.",
   homeTitle: "Servidor MCP do ipv.rent",
-  homeText: "Adicione esta URL ao seu cliente MCP (Claude, ChatGPT, Cursor, VS Code, Claude Code) e faça login com uma chave de API do ipv.rent:",
+  homeText: "Adicione esta URL ao seu cliente MCP (Claude, ChatGPT, Grok Build, VS Code, Claude Code) e faça login com uma chave de API do ipv.rent:",
 };
 
 const es: Messages = {
@@ -332,7 +332,7 @@ const es: Messages = {
   signUp: "¿No tiene una cuenta? Regístrese",
   foot: "ipv.rent verifica la clave y luego la aplicación la guarda dentro de un token cifrado. Para desconectar, revoque la clave en el panel.",
   destLocalhost: "una aplicación en este dispositivo (localhost)",
-  destCursor: "Cursor en este dispositivo",
+  destCursor: "Grok Build en este dispositivo",
   destVsCode: "VS Code en este dispositivo",
   destScheme: "la aplicación que abre los enlaces {scheme}://",
   errTooManyAttempts: "Demasiados intentos. Espere unos minutos y vuelva a intentarlo.",
@@ -347,7 +347,7 @@ const es: Messages = {
   signInExpired: "Inicio de sesión caducado",
   pageExpired: "Esta página de inicio de sesión ha caducado.",
   homeTitle: "Servidor MCP de ipv.rent",
-  homeText: "Añada esta URL a su cliente MCP (Claude, ChatGPT, Cursor, VS Code, Claude Code) e inicie sesión con una clave API de ipv.rent:",
+  homeText: "Añada esta URL a su cliente MCP (Claude, ChatGPT, Grok Build, VS Code, Claude Code) e inicie sesión con una clave API de ipv.rent:",
 };
 
 const vi: Messages = {
@@ -368,7 +368,7 @@ const vi: Messages = {
   signUp: "Chưa có tài khoản? Đăng ký",
   foot: "ipv.rent kiểm tra khóa, sau đó ứng dụng lưu khóa bên trong một token được mã hóa. Để ngắt kết nối, hãy thu hồi khóa trong bảng điều khiển.",
   destLocalhost: "một ứng dụng trên máy tính này (localhost)",
-  destCursor: "Cursor trên máy tính này",
+  destCursor: "Grok Build trên máy tính này",
   destVsCode: "VS Code trên máy tính này",
   destScheme: "ứng dụng mở các liên kết {scheme}://",
   errTooManyAttempts: "Quá nhiều lần thử. Hãy đợi vài phút rồi thử lại.",
@@ -383,7 +383,7 @@ const vi: Messages = {
   signInExpired: "Phiên đăng nhập đã hết hạn",
   pageExpired: "Trang đăng nhập này đã hết hạn.",
   homeTitle: "Máy chủ MCP của ipv.rent",
-  homeText: "Thêm URL này vào ứng dụng khách MCP của bạn (Claude, ChatGPT, Cursor, VS Code, Claude Code) và đăng nhập bằng khóa API ipv.rent:",
+  homeText: "Thêm URL này vào ứng dụng khách MCP của bạn (Claude, ChatGPT, Grok Build, VS Code, Claude Code) và đăng nhập bằng khóa API ipv.rent:",
 };
 
 const id: Messages = {
@@ -404,7 +404,7 @@ const id: Messages = {
   signUp: "Belum punya akun? Daftar",
   foot: "ipv.rent memeriksa kunci, lalu aplikasi menyimpannya di dalam token terenkripsi. Untuk memutuskan koneksi, cabut kunci di dasbor.",
   destLocalhost: "aplikasi di komputer ini (localhost)",
-  destCursor: "Cursor di komputer ini",
+  destCursor: "Grok Build di komputer ini",
   destVsCode: "VS Code di komputer ini",
   destScheme: "aplikasi yang membuka tautan {scheme}://",
   errTooManyAttempts: "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.",
@@ -419,7 +419,7 @@ const id: Messages = {
   signInExpired: "Sesi masuk kedaluwarsa",
   pageExpired: "Halaman masuk ini sudah kedaluwarsa.",
   homeTitle: "Server MCP ipv.rent",
-  homeText: "Tambahkan URL ini ke klien MCP Anda (Claude, ChatGPT, Cursor, VS Code, Claude Code) dan masuk dengan kunci API ipv.rent:",
+  homeText: "Tambahkan URL ini ke klien MCP Anda (Claude, ChatGPT, Grok Build, VS Code, Claude Code) dan masuk dengan kunci API ipv.rent:",
 };
 
 const zh: Messages = {
@@ -440,7 +440,7 @@ const zh: Messages = {
   signUp: "还没有账户？立即注册",
   foot: "ipv.rent 会验证密钥，之后应用会将其保存在加密令牌中。如需断开连接，请在控制台中吊销该密钥。",
   destLocalhost: "本机上的应用（localhost）",
-  destCursor: "本机上的 Cursor",
+  destCursor: "本机上的 Grok Build",
   destVsCode: "本机上的 VS Code",
   destScheme: "打开 {scheme}:// 链接的应用",
   errTooManyAttempts: "尝试次数过多。请等待几分钟后再试。",
@@ -455,7 +455,7 @@ const zh: Messages = {
   signInExpired: "登录已过期",
   pageExpired: "此登录页面已过期。",
   homeTitle: "ipv.rent MCP 服务器",
-  homeText: "将此 URL 添加到您的 MCP 客户端（Claude、ChatGPT、Cursor、VS Code、Claude Code），然后使用 ipv.rent API密钥登录：",
+  homeText: "将此 URL 添加到您的 MCP 客户端（Claude、ChatGPT、Grok Build、VS Code、Claude Code），然后使用 ipv.rent API密钥登录：",
 };
 
 const ja: Messages = {
@@ -476,7 +476,7 @@ const ja: Messages = {
   signUp: "アカウントをお持ちでない方はこちらから登録",
   foot: "ipv.rent がキーを確認した後、アプリはキーを暗号化されたトークン内に保管します。接続を解除するには、ダッシュボードでキーを無効化してください。",
   destLocalhost: "このコンピューター上のアプリ（localhost）",
-  destCursor: "このコンピューター上の Cursor",
+  destCursor: "このコンピューター上の Grok Build",
   destVsCode: "このコンピューター上の VS Code",
   destScheme: "{scheme}:// リンクを開くアプリ",
   errTooManyAttempts: "試行回数が多すぎます。数分待ってから、もう一度お試しください。",
@@ -491,7 +491,7 @@ const ja: Messages = {
   signInExpired: "ログインの有効期限切れ",
   pageExpired: "このログインページの有効期限が切れました。",
   homeTitle: "ipv.rent MCP サーバー",
-  homeText: "この URL を MCP クライアント（Claude、ChatGPT、Cursor、VS Code、Claude Code）に追加し、ipv.rent の APIキーでログインしてください：",
+  homeText: "この URL を MCP クライアント（Claude、ChatGPT、Grok Build、VS Code、Claude Code）に追加し、ipv.rent の APIキーでログインしてください：",
 };
 
 const fr: Messages = {
@@ -512,7 +512,7 @@ const fr: Messages = {
   signUp: "Pas de compte ? Inscrivez-vous",
   foot: "ipv.rent vérifie la clé, puis l'application la conserve dans un jeton chiffré. Pour déconnecter l'application, révoquez la clé dans le tableau de bord.",
   destLocalhost: "une application sur cet ordinateur (localhost)",
-  destCursor: "Cursor sur cet ordinateur",
+  destCursor: "Grok Build sur cet ordinateur",
   destVsCode: "VS Code sur cet ordinateur",
   destScheme: "l'application qui ouvre les liens {scheme}://",
   errTooManyAttempts: "Trop de tentatives. Patientez quelques minutes, puis réessayez.",
@@ -527,7 +527,7 @@ const fr: Messages = {
   signInExpired: "Connexion expirée",
   pageExpired: "Cette page de connexion a expiré.",
   homeTitle: "Serveur MCP ipv.rent",
-  homeText: "Ajoutez cette URL à votre client MCP (Claude, ChatGPT, Cursor, VS Code, Claude Code) et connectez-vous avec une clé API ipv.rent :",
+  homeText: "Ajoutez cette URL à votre client MCP (Claude, ChatGPT, Grok Build, VS Code, Claude Code) et connectez-vous avec une clé API ipv.rent :",
 };
 
 export const MESSAGES: Record<Lang, Messages> = { en, ru, uk, tr, ko, pt, es, vi, id, zh, ja, fr };

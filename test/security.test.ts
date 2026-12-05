@@ -438,6 +438,21 @@ describe("secrets from files, codes without the key", () => {
     }
   });
 
+  it("puts the sign-in page's tracking query before a #fragment and refuses a non-https link", async () => {
+    const base = { MCP_PUBLIC_URL: "http://localhost:1", MCP_TOKEN_SECRET: TEST_SECRET };
+    assert.throws(() => loadHostedConfig({ ...base, MCP_KEYS_URL: "http://app.ipv.rent/profile" }), /MCP_KEYS_URL must be an absolute https URL/);
+    assert.throws(() => loadHostedConfig({ ...base, MCP_SIGNUP_URL: "app.ipv.rent/register" }), /MCP_SIGNUP_URL must be an absolute https URL/);
+    const h = await startHosted(up.url, {}, { MCP_KEYS_URL: "https://app.ipv.rent/profile?tab=keys#ai-agents" });
+    try {
+      const reg = await json<{ client_id: string }>(await register(h.base, { redirect_uris: [CLAUDE], token_endpoint_auth_method: "none" }));
+      const { challenge } = pkce();
+      const html = await (await authorizePage(h.base, { response_type: "code", client_id: reg.client_id, code_challenge: challenge, code_challenge_method: "S256" })).text();
+      assert.match(html, /href="https:\/\/app\.ipv\.rent\/profile\?tab=keys&amp;utm_source=mcp&amp;utm_medium=oauth&amp;utm_campaign=connector#ai-agents"/);
+    } finally {
+      await h.close();
+    }
+  });
+
   it("puts only a short random reference in the redirect URL", async () => {
     const h = await startHosted(up.url);
     try {
