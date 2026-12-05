@@ -55,7 +55,7 @@ through a proxy for Playwriter, Playwright and Playwright MCP), `ipvrent_fetch_v
 
 ```bash
 export IPVRENT_API_KEY="YOUR_API_KEY"      # in the shell profile, before starting Claude Code
-claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.0 ipvrent-mcp
+claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.1 ipvrent-mcp
 ```
 
 Never ask the person to paste the API key into the chat. It goes into the sign-in page or their

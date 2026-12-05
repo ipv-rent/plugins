@@ -1,7 +1,7 @@
 {
   "name": "proxies",
   "displayName": "ipv.rent Proxies",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Residential, ISP, datacenter IPv4 and mobile proxies from ipv.rent for your agent: catalog and prices, balance and packages, purchases, ready connection strings, IP rotation, and proxies wired into Playwright and Playwriter. Hosted MCP server with sign-in by API key.",
   "author": {
     "name": "ipv.rent"

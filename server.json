@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "rent.ipv/proxies",
+  "title": "ipv.rent",
+  "description": "Residential, ISP, datacenter and mobile proxies for agents: prices, purchases, connection strings.",
+  "websiteUrl": "https://ipv.rent",
+  "icons": [
+    { "src": "https://ipv.rent/icon-192.png", "mimeType": "image/png", "sizes": ["192x192"] },
+    { "src": "https://ipv.rent/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "repository": {
+    "url": "https://github.com/ipv-rent/plugins",
+    "source": "github",
+    "id": "1485070726"
+  },
+  "version": "0.2.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.ipv.rent/mcp"
+    }
+  ]
+}

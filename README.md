@@ -1,5 +1,7 @@
 # ipv.rent for AI agents
 
+[![mcptry](https://mcptry.com/badge/rent.ipv/proxies)](https://mcptry.com/servers/rent.ipv/proxies)
+
 Residential, ISP, datacenter IPv4 and mobile proxies from [ipv.rent](https://ipv.rent) as tools
 for Claude, ChatGPT, Grok Build and other MCP clients: prices, balance and packages, purchases, ready
 connection strings, IP rotation, and proxies wired into Playwright, Playwright MCP and Playwriter.
@@ -92,7 +94,7 @@ Node.js 20+. The key comes from `IPVRENT_API_KEY`; without it only `ipvrent_ipin
 
 ```bash
 export IPVRENT_API_KEY="<API key>"
-claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.0 ipvrent-mcp
+claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.1 ipvrent-mcp
 ```
 
 Other clients, stdio config:
@@ -102,7 +104,7 @@ Other clients, stdio config:
   "mcpServers": {
     "ipvrent-local": {
       "command": "npx",
-      "args": ["-y", "--package=github:ipv-rent/plugins#v0.2.0", "ipvrent-mcp"],
+      "args": ["-y", "--package=github:ipv-rent/plugins#v0.2.1", "ipvrent-mcp"],
       "env": { "IPVRENT_API_KEY": "<API key>" }
     }
   }

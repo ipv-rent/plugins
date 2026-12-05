@@ -47,6 +47,10 @@ export class LocalRuntime {
 
 const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true } as const;
 
+const PACKAGE_ID = "Package id, from ipvrent_account";
+const COUNTRY = "ISO 3166-1 alpha-2, e.g. us, de, br";
+const STICKY_DEFAULT = "sticky (default) keeps one exit IP; rotating picks a new one on every connection";
+
 // What a purchase of fixed addresses (ISP, datacenter IPv4, mobile) takes besides the product. The
 // values come from ipvrent_catalog's options for the product; the API refuses a field of the other
 // family by name, so traffic purchases simply leave these out.
@@ -173,7 +177,11 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
           volume: z.number().int().positive().optional().describe("GB for metered products"),
           ...FIXED_FIELDS,
           auto_renew: z.boolean().optional().describe("Fixed addresses: renew before the term ends. Default: on for ipv4, off for isp"),
-          client_reference: z.string().max(64).optional(),
+          client_reference: z
+            .string()
+            .max(64)
+            .optional()
+            .describe("Your own label for this order, up to 64 characters, e.g. a deal or ticket id. Not unique; ipv.rent only stores it"),
           idempotency_key: z
             .string()
             .min(8)
@@ -211,15 +219,29 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
         description:
           "Ready connection strings for an existing package, with snippets for curl / python / node / Playwright. Residential: N strings in any country/geo, traffic billed by use. ISP, datacenter IPv4 and mobile: the package's own addresses (they stay in its country; mode does not apply). Does not buy anything. Needs packages:read.",
         inputSchema: {
-          package_id: z.number().int().positive(),
-          count: z.number().int().min(1).max(500).optional(),
-          mode: z.enum(["sticky", "rotating"]).optional(),
-          protocol: z.enum(["http", "socks5"]).optional(),
-          ttl_minutes: z.number().int().positive().optional(),
-          country: z.string().length(2).optional().describe("ISO 3166-1 alpha-2, e.g. us, de, br"),
-          state: z.string().optional(),
-          city: z.string().optional(),
-          asn: z.string().optional(),
+          package_id: z.number().int().positive().describe(PACKAGE_ID),
+          count: z
+            .number()
+            .int()
+            .min(1)
+            .max(500)
+            .optional()
+            .describe("How many strings, 1 to 500 (default 1). Sticky: each string is its own exit IP; rotating: the strings are the same"),
+          mode: z
+            .enum(["sticky", "rotating"])
+            .optional()
+            .describe("Residential: rotating (default) picks a new exit IP on every connection, sticky keeps one for ttl_minutes"),
+          protocol: z.enum(["http", "socks5"]).optional().describe("http (default) or socks5"),
+          ttl_minutes: z
+            .number()
+            .int()
+            .positive()
+            .optional()
+            .describe("Residential, sticky: how long the exit IP is held, within the package's limits. Default: the package's"),
+          country: z.string().length(2).optional().describe(COUNTRY),
+          state: z.string().optional().describe("Residential, with country: a state code, e.g. california. Best effort"),
+          city: z.string().optional().describe("Residential, with country: a city code. Best effort"),
+          asn: z.string().optional().describe("Residential, with country: a network operator (ASN) code. Best effort"),
         },
         annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
       },
@@ -260,9 +282,9 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
             ? "For Playwriter, or any tool that cannot take proxy credentials, use ipvrent_browser_proxy instead."
             : "For Playwriter, use ipvrent_browser_proxy from the local ipv.rent helper on the user's machine."),
         inputSchema: {
-          package_id: z.number().int().positive(),
-          country: z.string().length(2).optional(),
-          mode: z.enum(["sticky", "rotating"]).optional(),
+          package_id: z.number().int().positive().describe(PACKAGE_ID),
+          country: z.string().length(2).optional().describe(COUNTRY),
+          mode: z.enum(["sticky", "rotating"]).optional().describe(STICKY_DEFAULT),
         },
         annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
       },
@@ -321,11 +343,11 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
         "Fetch a URL from this computer through a proxy and see the page as a local user in the chosen country sees it: geo-testing, localized prices and content, ad checks. " +
         "Give either package_id (+ country) to assemble a fresh connection, or proxy_url (an http:// url from ipvrent_connection).",
       inputSchema: {
-        url: z.string().url(),
-        package_id: z.number().int().positive().optional(),
-        country: z.string().length(2).optional(),
+        url: z.string().url().describe("The page to fetch"),
+        package_id: z.number().int().positive().optional().describe(PACKAGE_ID),
+        country: z.string().length(2).optional().describe(COUNTRY),
         proxy_url: z.string().optional().describe("http://user:pass@host:port from ipvrent_connection"),
-        max_bytes: z.number().int().positive().max(200_000).optional(),
+        max_bytes: z.number().int().positive().max(200_000).optional().describe("Return at most this many characters of the page (default 20000)"),
       },
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
@@ -350,10 +372,10 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
         description:
           "Fetch one URL from this computer through residential IPs in several countries and report status, size and a snippet for each - geo-testing, ad verification, localized pages.",
         inputSchema: {
-          package_id: z.number().int().positive(),
-          url: z.string().url(),
-          countries: z.array(z.string().length(2)).min(1).max(8),
-          snippet_bytes: z.number().int().positive().max(5_000).optional(),
+          package_id: z.number().int().positive().describe("Residential package id, from ipvrent_account"),
+          url: z.string().url().describe("The page to fetch"),
+          countries: z.array(z.string().length(2)).min(1).max(8).describe("1 to 8 ISO 3166-1 alpha-2 codes, e.g. [\"us\", \"de\"]"),
+          snippet_bytes: z.number().int().positive().max(5_000).optional().describe("Characters of each page to return (default 500)"),
         },
         annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: true },
       },
@@ -386,19 +408,19 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
         "Playwriter, Playwright and Playwright MCP attach to that window over CDP; any app that takes a proxy server without credentials can use the local proxy. " +
         "Give either package_id (+ country) or proxy_url. The person's everyday Chrome profile is never touched: profile_dir must be a new or empty directory, or one this tool created before. Runs until ipvrent_browser_proxy_stop or the end of this session.",
       inputSchema: {
-        package_id: z.number().int().positive().optional(),
-        country: z.string().length(2).optional().describe("ISO 3166-1 alpha-2, e.g. us, de, br"),
-        mode: z.enum(["sticky", "rotating"]).optional().describe("sticky (default) keeps one exit IP"),
+        package_id: z.number().int().positive().optional().describe(PACKAGE_ID),
+        country: z.string().length(2).optional().describe(COUNTRY),
+        mode: z.enum(["sticky", "rotating"]).optional().describe(STICKY_DEFAULT),
         proxy_url: z.string().optional().describe("http://user:pass@host:port from ipvrent_connection"),
         launch_chrome: z.boolean().optional().describe("Open a separate Chrome window through the proxy (default true)"),
-        headless: z.boolean().optional(),
+        headless: z.boolean().optional().describe("Run Chrome without a window (default false)"),
         profile_dir: z
           .string()
           .optional()
           .describe(
             "Keep this Chrome profile between runs (logins, an installed Playwriter extension): a new or empty directory, or one this tool created before. Default: a fresh temporary profile",
           ),
-        start_url: z.string().url().optional(),
+        start_url: z.string().url().optional().describe("Page to open first (default about:blank)"),
         extension_dir: z
           .string()
           .optional()
@@ -436,7 +458,7 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
       title: "Stop a local browser proxy",
       description:
         "Stop a local proxy started by ipvrent_browser_proxy (and close the Chrome window it opened). Without a port, stop all of them.",
-      inputSchema: { port: z.number().int().positive().optional() },
+      inputSchema: { port: z.number().int().positive().optional().describe("The local proxy's port from ipvrent_browser_proxy. Omit to stop all") },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     (a) =>

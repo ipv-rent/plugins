@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "ipv.rent proxies for Claude Code: residential, ISP, datacenter IPv4 and mobile.",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "plugins": [
     {

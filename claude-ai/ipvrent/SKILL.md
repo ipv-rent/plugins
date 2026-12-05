@@ -51,7 +51,7 @@ from https://app.ipv.rent/profile. Never ask for the key in the chat.
 - Playwright MCP: save `playwright_mcp_config_file` from `ipvrent_playwright_proxy` as a file only
   the user can read and start it with `--config <file>`. Never the password in `--proxy-server`.
 - Playwriter: needs the local ipv.rent helper on the user's computer
-  (`npx -y --package=github:ipv-rent/plugins#v0.2.0 ipvrent-mcp`, key in `IPVRENT_API_KEY`). Its
+  (`npx -y --package=github:ipv-rent/plugins#v0.2.1 ipvrent-mcp`, key in `IPVRENT_API_KEY`). Its
   `ipvrent_browser_proxy` opens a separate Chrome through the proxy; attach Playwriter with
   `session_new` and `direct: "<cdp_websocket>"`.
 
