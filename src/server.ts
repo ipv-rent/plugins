@@ -11,6 +11,19 @@ const INSTRUCTIONS = [
   "What the API key may do is fixed when the key is created (permissions such as packages:write); a 403 names the missing permission.",
 ].join(" ");
 
+// The same title, site and icons as the registry entry (server.json): clients that show a server's
+// name and icon from `initialize` show the listing's.
+export const SERVER_INFO = {
+  name: "ipvrent",
+  title: "ipv.rent",
+  version: VERSION,
+  websiteUrl: "https://ipv.rent",
+  icons: [
+    { src: "https://ipv.rent/icon-192.png", mimeType: "image/png", sizes: ["192x192"] },
+    { src: "https://ipv.rent/favicon.svg", mimeType: "image/svg+xml", sizes: ["any"] },
+  ],
+};
+
 export interface BuildOptions {
   mode: Mode;
   client: IpvrentClient;
@@ -22,7 +35,7 @@ export interface BuildOptions {
 // Builds the MCP server with the tools for one mode registered. Kept separate from any transport so
 // the stdio entry, the HTTP entry and the tests construct it the same way.
 export function buildServer(opts: BuildOptions): McpServer {
-  const server = new McpServer({ name: "ipvrent", version: VERSION }, { instructions: INSTRUCTIONS });
+  const server = new McpServer(SERVER_INFO, { instructions: INSTRUCTIONS });
   registerTools(server, opts);
   return server;
 }

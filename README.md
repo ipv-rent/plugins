@@ -92,7 +92,7 @@ Node.js 20+. The key comes from `IPVRENT_API_KEY`; without it only `ipvrent_ipin
 
 ```bash
 export IPVRENT_API_KEY="<API key>"
-claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.0 ipvrent-mcp
+claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.1 ipvrent-mcp
 ```
 
 Other clients, stdio config:
@@ -102,7 +102,7 @@ Other clients, stdio config:
   "mcpServers": {
     "ipvrent-local": {
       "command": "npx",
-      "args": ["-y", "--package=github:ipv-rent/plugins#v0.2.0", "ipvrent-mcp"],
+      "args": ["-y", "--package=github:ipv-rent/plugins#v0.2.1", "ipvrent-mcp"],
       "env": { "IPVRENT_API_KEY": "<API key>" }
     }
   }

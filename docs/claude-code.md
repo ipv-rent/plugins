@@ -41,7 +41,7 @@ through a proxy, comparing a page across countries. Node.js 20+:
 
 ```bash
 export IPVRENT_API_KEY="<API key>"
-claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.0 ipvrent-mcp
+claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.1 ipvrent-mcp
 ```
 
 Browsers: see [Browsers through an ipv.rent proxy](browser-proxy.md).

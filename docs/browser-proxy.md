@@ -49,7 +49,7 @@ Install the local helper (Node.js 20+):
 
 ```bash
 export IPVRENT_API_KEY="<API key>"
-claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.0 ipvrent-mcp
+claude mcp add ipvrent-local -- npx -y --package=github:ipv-rent/plugins#v0.2.1 ipvrent-mcp
 ```
 
 ### Direct CDP (any Chrome)
