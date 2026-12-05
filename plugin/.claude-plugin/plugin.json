@@ -21,7 +21,10 @@
     "playwriter",
     "ipvrent"
   ],
-  "privacyPolicyUrl": "https://ipv.rent/privacy",
+  "privacyPolicyUrl": "https://ipv.rent/privacy/",
+  "termsOfServiceUrl": "https://app.ipv.rent/terms",
+  "supportUrl": "mailto:support@ipv.rent",
+  "documentationUrl": "https://docs.ipv.rent/ai-agents/",
   "mcpServers": {
     "ipvrent": {
       "type": "http",
