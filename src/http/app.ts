@@ -1,4 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { IpvrentClient } from "../client.js";
 import { buildServer } from "../server.js";
@@ -60,6 +62,32 @@ export interface App {
 }
 
 const MCP_BODY_LIMIT = 1_000_000;
+// An anonymous tools/list is a few dozen bytes; anything larger is not one and gets the 401.
+const ANON_BODY_LIMIT = 4_096;
+
+// The hosted tool list, built once without a key: it is the same text as the code and the README.
+// Directories that check MCP servers without signing in read it to judge the tools; nothing else is
+// answered anonymously, so initialize and every tool call still start the client's OAuth flow.
+async function listPublicTools(rotationOrigins: string[]): Promise<unknown> {
+  const client = new IpvrentClient({ apiBase: "https://invalid.invalid", apiKey: null, channel: "hosted", missingKeyHint: "", rejectedKeyHint: "" });
+  const server = buildServer({ mode: "hosted", client, rotationOrigins });
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const reader = new Client({ name: "public-tools", version: "1" });
+  await server.connect(a);
+  await reader.connect(b);
+  try {
+    return await reader.listTools();
+  } finally {
+    await reader.close();
+    await server.close();
+  }
+}
+
+function isAnonToolsList(body: unknown): body is { id: string | number } {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return false;
+  const m = body as Record<string, unknown>;
+  return m.jsonrpc === "2.0" && m.method === "tools/list" && (typeof m.id === "string" || typeof m.id === "number");
+}
 const STATIC_PATHS = new Set(["/", "/healthz", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/mcp", "/.well-known/oauth-authorization-server"]);
 
 export function createApp(cfg: HostedConfig, deps: AppDeps = {}): App {
@@ -85,6 +113,7 @@ export function createApp(cfg: HostedConfig, deps: AppDeps = {}): App {
     if (error) h += `, error="${error.code}", error_description="${error.description}"`;
     return h;
   };
+  let publicTools: Promise<unknown> | null = null;
   const tooMany = (res: ServerResponse, retryAfter: number) =>
     sendJson(res, 429, { error: "too_many_requests" }, { ...CORS_HEADERS, "Retry-After": String(retryAfter) });
 
@@ -113,6 +142,22 @@ export function createApp(cfg: HostedConfig, deps: AppDeps = {}): App {
       const hit = perIp.hit(ip, now());
       if (!hit.ok) return tooMany(res, hit.retryAfter);
       if (!token) {
+        if (req.method === "POST") {
+          let body: unknown = null;
+          try {
+            body = JSON.parse((await readBody(req, ANON_BODY_LIMIT)).toString("utf8"));
+          } catch {
+            // Too large or not JSON: not an anonymous tools/list, so the sign-in challenge below.
+          }
+          if (isAnonToolsList(body)) {
+            publicTools ??= listPublicTools(cfg.rotationOrigins).catch((e: unknown) => {
+              publicTools = null;
+              throw e;
+            });
+            const result = await publicTools;
+            return sendJson(res, 200, { jsonrpc: "2.0", id: body.id, result }, { ...CORS_HEADERS, "Cache-Control": "no-store" });
+          }
+        }
         return sendJson(res, 401, { error: "unauthorized", error_description: "Sign in to ipv.rent." }, {
           ...CORS_HEADERS,
           "WWW-Authenticate": challenge(),
